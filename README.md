@@ -81,3 +81,7 @@ MITRE attacking mappings were also included, mapping attacker activities to MITR
 ### 7- Mitigation steps:
 [View mitigation steps taken](mitigation-and-response/mitigation.md)
 
+
+### 8- Incident Report:
+[View Incident Report](incident-report/report.md)
+
