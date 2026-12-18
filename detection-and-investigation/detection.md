@@ -1,0 +1,1 @@
+- Attacker activities were detected and investigated via alerts generated and displayed by wazuh components.
