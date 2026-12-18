@@ -77,3 +77,7 @@ This section describes the implementation of the SIEM-driven SOC environment, in
 
 MITRE attacking mappings were also included, mapping attacker activities to MITRE attack tactics.
 
+
+### 7- Mitigation steps:
+[View mitigation steps taken](mitigation-and-response/mitigation.md)
+
