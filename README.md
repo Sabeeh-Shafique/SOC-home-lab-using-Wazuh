@@ -23,7 +23,7 @@ Three virtual machines were setup in Oracle virtual box.
 - Windows 10 endpoint: acts as the monitored endpoint. Wazuh agent and sysmon are configured onto it to collect system and security related events.
 - Kali linux machine acts as the attacker machine to simulate various attack scenerios.
 
-3.1.1 - Role of each component:
+3.2 - Role of each component:
 - Wazuh manager : Collects and analyzes security events from agent installed on endpoint. Correlate those events and generate alerts using detection rules for suspicious activity.
 - Wazuh indexer : stores, sorts the generated alerts and performs fast search and retrieval of alerts.
 - Wazuh dashboard : Showcases system activity and alerts generated for investigation and analysis through a graphical user interface.
@@ -31,14 +31,14 @@ Three virtual machines were setup in Oracle virtual box.
 - Sysmon : System monitor a tool by microsoft sysinternals that enhances logging capability by creating and providing more detailed logs.
 
 
-3.2 - Network:
+3.3 - Network:
 - The virtual machines communicate through a Host-only network configured in VirtualBox.
 - Ubuntu Server uses two network adapters: NAT and Host-only.
 - Windows 10 and Kali Linux use the Host-only network.
 
 - The NAT adapter provides internet connectivity to the Ubuntu Server, while the Host-only network facilitates communication between the virtual machines within the lab environment.
 
-3.3 - Data Flow:
+3.4 - Data Flow:
 - Kali linux performs multiple attack simulations against the windows endpoint.
 - Windows endpoint generate event logs, sysmon provides detailed system activity logs.
 - Wazuh agent collect those event logs  and forward them to wazuh manager.
@@ -46,10 +46,25 @@ Three virtual machines were setup in Oracle virtual box.
 - Wazuh indexer stores and sorts alerts generated for fast access and retrieval.
 - Wazuh dashboard provides graphical user interface for continous monitoring and analyst investigation.
 
-3.4 - Architecture diagram:
+3.5 - Architecture diagram:
 
 <img width="500" height="600" alt="soc dfd2" src="https://github.com/user-attachments/assets/ba07d3d8-abbb-498f-a652-06b2cd43634f" />
 
+
 ### 4 - Implementation:
+
+This section describes the implementation of the SIEM-driven SOC environment, including Wazuh server installation, endpoint configuration, Sysmon integration, and custom detection rules.
+
+- 4.1 Wazuh Server Installation
+[View Wazuh Server Installation](implementation/6.1-wazuh-server-installation.md)
+
+- 4.2 Windows Agent Configuration
+[View Windows Agent Configuration](implementation/6.2-windows-agent-configuration.md)
+
+- 4.3 Sysmon Integration
+[View Sysmon Integration](implementation/6.3-sysmon-integration.md)
+
+- 4.4 Custom Detection Rules
+[View Custom Detection Rules](implementation/6.4-custom-detection-rules.md)
 
 
