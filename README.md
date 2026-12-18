@@ -52,4 +52,4 @@ Three virtual machines were setup in Oracle virtual box.
 
 ### 4 - Implementation:
 
-***curl -sO https://packages.wazuh.com/production/5.x/installation-assistant/wazuh-install-5.0.0.sh && sudo bash ./wazuh-install-5.0.0.sh -a -id***
+
