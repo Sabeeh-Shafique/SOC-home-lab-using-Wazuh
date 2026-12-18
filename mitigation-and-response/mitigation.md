@@ -1,0 +1,1 @@
+- Several mitigation steps were taken in response to response to attacker activities:
