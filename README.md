@@ -68,3 +68,6 @@ This section describes the implementation of the SIEM-driven SOC environment, in
 [View Custom Detection Rules](implementation/6.4-custom-detection-rules.md)
 
 
+### 5- Attack scenerio simmulations:
+[View simulated attack scenerios](simulated-attack-scenerios/attack-scenerios.md)
+
