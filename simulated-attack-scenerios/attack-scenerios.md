@@ -1,6 +1,6 @@
 ### Following attack scenerios were simulated to validate the system's working:
 
-1. SSH Brute-Force Login Attempts:   
+1. SSH Brute-Force Login Attempts:
 Multiple failed login attempts were generated to simulate authentication failure to validate SIEM(Wazuh) authentication monitoring and alerting.   
 
 Description:     
@@ -13,63 +13,62 @@ nmap -p 22 < target ip >
 hydra  -L < usernames.txt path > -P < passwords.txt path > -f  ssh://< target ip >        
 
 
-2. Successful login following failed attempts:
-Demonstrating how a valid login after multiple failures changes the investigation context and increases severity.
+2. Successful login following failed attempts:  
+Demonstrating how a valid login after multiple failures changes the investigation context and increases severity.  
 
-Description:
-Through Hydra brute force correct login credentials were accessed,
- the attacker successfully loged into the target machine via ssh login.
-Compromised credentials : 
-username : admin  
-Password : project_123
-Command : sshadmin@< target ip > : project_123
-
-
-3. Service Stoppage Attempt:
-Attempts were made to stop critical Event log service, validating integrity and availability monitoring.
-
-Description:
-After gaining access to the system, a failed attempt was showcased to stop the critical event log service as a measure trying to prevent detection via command prompt.
-Command : sc stop eventlog
+Description:  
+Through Hydra brute force correct login credentials were accessed, the attacker successfully loged into the target machine via ssh login.  
+Compromised credentials :   
+username : admin    
+Password : project_123  
+Command : sshadmin@< target ip > : project_123  
 
 
-4. Unauthorized User Account Creation (Persistence):
-An unauthorized user account was created to simulate the establishment of persistence on the target system.
+3. Service Stoppage Attempt:  
+Attempts were made to stop critical Event log service, validating integrity and availability monitoring.  
 
-Description:
-While logged into the system through credential compromise the attacker creates a new user account as a backdoor account to maintain persistence.
-Command : net user < username > < password > /add
-
-
-5. Unauthorized Access to Sensitive Resource:
-Simulated  access to sensitive file stored in a protected directory.
-
-Description:
-After creating a new user account, attacker further explores the system and discover’s a directory containing sensitive files.
-Command : 
-cd \
-dir
-cd < directory >
-dir
-type < file_name.txt >
+Description:  
+After gaining access to the system, a failed attempt was showcased to stop the critical event log service as a measure trying to prevent detection via command prompt.  
+Command : sc stop eventlog  
 
 
-6. Malware Test File Execution (EICAR):
-A standard EICAR test string was executed to safely simulate malware detection using host-based intrusion detection mechanisms.
+4. Unauthorized User Account Creation (Persistence):  
+An unauthorized user account was created to simulate the establishment of persistence on the target system.  
 
-Description:
-Next, the attacker tries to execute malware on the target syatem. This scenario was simulated through the execution of the European Institute of Computer Antivirus Research (EICAR) test file. The EICAR file is a harmless test string recognized by antivirus and security monitoring solutions as a malware indicator.
-Command/Test string: 
-Set-Content -Path C:\Users\admin\Desktop\eicar.com -Value 'X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*'
+Description:  
+While logged into the system through credential compromise the attacker creates a new user account as a backdoor account to maintain persistence.  
+Command : net user < username > < password > /add  
 
 
-7- Security Log Clearing:
-System security logs were cleared to simulate anti-forensic behavior and assess log integrity monitoring.
+5. Unauthorized Access to Sensitive Resource:  
+Simulated  access to sensitive file stored in a protected directory.  
 
-Description:
-This scenario simulates the clearing of Windows Security Event Logs on the target system. 
-The attacker clears security logs to remove evidence of system activity and security events in order to prevent detection.
-Command : wevtutil cl security
+Description:  
+After creating a new user account, attacker further explores the system and discover’s a directory containing sensitive files.  
+Command :   
+cd \  
+dir  
+cd < directory >  
+dir  
+type < file_name.txt >  
+
+
+6. Malware Test File Execution (EICAR):  
+A standard EICAR test string was executed to safely simulate malware detection using host-based intrusion detection mechanisms.  
+
+Description:  
+Next, the attacker tries to execute malware on the target syatem. This scenario was simulated through the execution of the European Institute of Computer Antivirus Research (EICAR) test file. The EICAR file is a harmless test string recognized by antivirus and security monitoring solutions as a malware indicator.  
+Command/Test string:   
+Set-Content -Path C:\Users\admin\Desktop\eicar.com -Value 'X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*'  
+
+
+7- Security Log Clearing:  
+System security logs were cleared to simulate anti-forensic behavior and assess log integrity monitoring.  
+
+Description:  
+This scenario simulates the clearing of Windows Security Event Logs on the target system.   
+The attacker clears security logs to remove evidence of system activity and security events in order to prevent detection.  
+Command : wevtutil cl security  
 
 
 
