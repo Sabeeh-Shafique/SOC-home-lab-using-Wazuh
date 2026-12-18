@@ -71,3 +71,9 @@ This section describes the implementation of the SIEM-driven SOC environment, in
 ### 5- Attack scenerio simmulations:
 [View simulated attack scenerios](simulated-attack-scenerios/attack-scenerios.md)
 
+
+### 6- Detection and Investigation of Attacker activities:
+[View detection and investigation](detection-and-investigation/detection.md)
+
+MITRE attacking mappings were also included, mapping attacker activities to MITRE attack tactics.
+
