@@ -1,16 +1,16 @@
 ### Following attack scenerios were simulated to validate the system's working:
 
-1. SSH Brute-Force Login Attempts:
+1. SSH Brute-Force Login Attempts: 
 Multiple failed login attempts were generated to simulate authentication failure to validate SIEM(Wazuh) authentication monitoring and alerting.
 
-Description:
+Description: 
 At first, machine IP scanning, Network enumeration to find the machine to be targeted and Port scanning was done to find open ports on the target machine.
-After that hydra brute force was executed to capture target machine’s login credentials using a pre-built usernames and passwords word-lists.
-Commands used: 
-ip a
-nbtscan -r  < subnet >
-nmap -p 22 < target ip >
-hydra  -L < usernames.txt path > -P < passwords.txt path > -f  ssh://< target ip > 
+After that hydra brute force was executed to capture target machine’s login credentials using a pre-built usernames and passwords word-lists. 
+Commands used:  
+ip a 
+nbtscan -r  < subnet > 
+nmap -p 22 < target ip > 
+hydra  -L < usernames.txt path > -P < passwords.txt path > -f  ssh://< target ip >  
 
 
 2. Successful login following failed attempts:
