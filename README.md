@@ -1,9 +1,9 @@
 # SOC-home-lab-using-Wazuh
 
-## 1- Overview
+### 1- Overview
 This project focuses on setting up a SIEM-driven SOC environment using virtual machines, Wazuh(SIEM), Sysmon, Windows auditing within a lab environment. The purpose of the project is to showcase practical experience with security monitoring concepts, log analysis, threat detection, incident investigation, and reporting. Through the simulation of multiple attack scenarios, the project demonstrates how a SOC can collect logs, detect threats, support investigations, and assist in incident response activities.
 
-## 2- Objectives
+### 2- Objectives
 - Deploy and configure a SIEM platform for centralized log collection and monitoring.
 - Configure Windows auditing and Sysmon to generate detailed security event logs.
 - Monitor security events generated from a Windows-based endpoint.
@@ -15,7 +15,7 @@ This project focuses on setting up a SIEM-driven SOC environment using virtual m
 
 Established a practical security operations center lab using virtual machines and Wazuh SIEM showcasing SOC level 1 skills. 
 
-## 3- Architecture
+### 3- Architecture
 
 3.1 - Virtual machines:
 Three virtual machines were setup in Oracle virtual box.
@@ -48,4 +48,8 @@ Three virtual machines were setup in Oracle virtual box.
 
 3.4 - Architecture diagram:
 
-<img width="566" height="727" alt="soc dfd2" src="https://github.com/user-attachments/assets/ba07d3d8-abbb-498f-a652-06b2cd43634f" />
+<img width="500" height="600" alt="soc dfd2" src="https://github.com/user-attachments/assets/ba07d3d8-abbb-498f-a652-06b2cd43634f" />
+
+### 4 - Implementation:
+
+***curl -sO https://packages.wazuh.com/production/5.x/installation-assistant/wazuh-install-5.0.0.sh && sudo bash ./wazuh-install-5.0.0.sh -a -id***
