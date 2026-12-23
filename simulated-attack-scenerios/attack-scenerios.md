@@ -1,17 +1,24 @@
 ### Following attack scenerios were simulated to validate the system's working:
 
-1. SSH Brute-Force Login Attempts:
+1. SSH Brute-Force Login Attempts:   
  ssh service was configured on windows endpoint.
  Multiple failed login attempts were generated to simulate authentication failure to validate SIEM(Wazuh) authentication monitoring and alerting.   
 
  Description:     
- At first, machine IP scanning, Network enumeration to find the machine to be targeted and Port scanning was done to find open ports on the target machine.   
- After that hydra brute force was executed to capture target machine’s login credentials using a pre-built usernames and passwords word-lists.     
- Commands used:     
+ At first, machine IP scanning, Network enumeration to find the machine to be targeted and Port scanning was done to find open ports on the target machine.      
+ After that hydra brute force was executed to capture target machine’s login credentials using a pre-built usernames and passwords word-lists.        
+ Commands used:        
  ip a    
  nbtscan -r  < subnet >     
  nmap -p 22 < target ip >     
- hydra  -L < usernames.txt path > -P < passwords.txt path > -f  ssh://< target ip >        
+ hydra  -L < usernames.txt path > -P < passwords.txt path > -f  ssh://< target ip >      
+
+ <img width="1000" height="900" alt="brf 1 masked" src="https://github.com/user-attachments/assets/03eae64b-8654-4e47-92cd-1524ab165bff" />   
+
+ <img width="1000" height="900" alt="brf2 masked" src="https://github.com/user-attachments/assets/606afeda-fcd1-42ee-9c8e-2e7856fb0fd8" />   
+
+ 
+
 
 
 2. Successful login following failed attempts:  
@@ -21,8 +28,15 @@
  Through Hydra brute force correct login credentials were accessed, the attacker successfully logged into the target machine via ssh login.  
  Compromised credentials :   
  username : admin    
- Password : project_123  
- Command : sshadmin@< target ip > : project_123  
+ Password : target-password
+ Command : sshadmin@< target ip > : target-password    
+
+ <img width="1000" height="678" alt="brf 8 masked" src="https://github.com/user-attachments/assets/a3f627b2-6be6-4e6d-81d2-ace555444cf0" />   
+
+ <img width="1000" height="900" alt="brf 9" src="https://github.com/user-attachments/assets/c30c5306-e5ab-4b50-acea-5bf42035c38a" />   
+ 
+
+
 
 
 3. Service Stoppage Attempt:  
