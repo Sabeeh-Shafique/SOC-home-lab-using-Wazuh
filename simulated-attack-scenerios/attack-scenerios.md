@@ -1,6 +1,6 @@
 ### Following attack scenerios were simulated to validate the system's working:
 
-1. SSH Brute-Force Login Attempts:   
+ 1. SSH Brute-Force Login Attempts:   
  ssh service was configured on windows endpoint.
  Multiple failed login attempts were generated to simulate authentication failure to validate SIEM(Wazuh) authentication monitoring and alerting.   
 
@@ -11,17 +11,17 @@
  ip a    
  nbtscan -r  < subnet >     
  nmap -p 22 < target ip >     
- hydra  -L < usernames.txt path > -P < passwords.txt path > -f  ssh://< target ip >      
+ hydra  -L < usernames.txt path > -P < passwords.txt path > -f  ssh://< target ip >     
+ 
 
- <img width="1000" height="900" alt="brf 1 masked" src="https://github.com/user-attachments/assets/03eae64b-8654-4e47-92cd-1524ab165bff" />   
+ <img width="1100" height="800" alt="brf 1 masked" src="https://github.com/user-attachments/assets/03eae64b-8654-4e47-92cd-1524ab165bff" />   
 
- <img width="1000" height="900" alt="brf2 masked" src="https://github.com/user-attachments/assets/606afeda-fcd1-42ee-9c8e-2e7856fb0fd8" />   
+ <img width="1100" height="800" alt="brf2 masked" src="https://github.com/user-attachments/assets/606afeda-fcd1-42ee-9c8e-2e7856fb0fd8" />   
+ 
 
  
 
-
-
-2. Successful login following failed attempts:  
+ 2. Successful login following failed attempts:  
  Demonstrating how a valid login after multiple failures changes the investigation context and increases severity.  
 
  Description:  
@@ -30,32 +30,41 @@
  username : admin    
  Password : target-password
  Command : sshadmin@< target ip > : target-password    
+ 
 
- <img width="1000" height="678" alt="brf 8 masked" src="https://github.com/user-attachments/assets/a3f627b2-6be6-4e6d-81d2-ace555444cf0" />   
+ <img width="1100" height="678" alt="brf 8 masked" src="https://github.com/user-attachments/assets/a3f627b2-6be6-4e6d-81d2-ace555444cf0" />   
 
- <img width="1000" height="900" alt="brf 9" src="https://github.com/user-attachments/assets/c30c5306-e5ab-4b50-acea-5bf42035c38a" />   
+ <img width="1100" height="800" alt="brf 9" src="https://github.com/user-attachments/assets/c30c5306-e5ab-4b50-acea-5bf42035c38a" />    
+ 
  
 
 
-
-
-3. Service Stoppage Attempt:  
+ 3. Service Stoppage Attempt:  
  Attempts were made to stop critical Event log service, validating integrity and availability monitoring.  
 
  Description:  
  After gaining access to the system, a failed attempt was showcased to stop the critical event log service as a measure trying to prevent detection via command prompt.  
- Command : sc stop eventlog  
+ Command : sc stop eventlog    
+ 
+
+<img width="1100" height="800" alt="sc 3 1" src="https://github.com/user-attachments/assets/32504d23-95e6-464a-bfbb-8fa8a8d653b8" />   
 
 
-4. Unauthorized User Account Creation (Persistence):  
+
+
+ 4. Unauthorized User Account Creation (Persistence):  
  An unauthorized user account was created to simulate the establishment of persistence on the target system.  
 
  Description:  
  While logged into the system through credential compromise the attacker creates a new user account as a backdoor account to maintain persistence.  
- Command : net user < username > < password > /add  
+ Command : net user < username > < password > /add    
+
+ <img width="1100" height="800" alt="sc 4 1" src="https://github.com/user-attachments/assets/60c01e11-639c-41be-b9d1-9afd642592d4" />   
+ 
 
 
-5. Unauthorized Access to Sensitive Resource:  
+
+ 5. Unauthorized Access to Sensitive Resource:  
  Simulated  access to sensitive file stored in a protected directory.  
 
  Description:  
@@ -68,16 +77,16 @@
  type < file_name.txt >  
 
 
-6. Malware Test File Execution (EICAR):  
+ 6. Malware Test File Execution (EICAR):  
  A standard EICAR test string was executed to safely simulate malware detection using host-based intrusion detection mechanisms.  
 
  Description:  
- Next, the attacker tries to execute malware on the target syatem. This scenario was simulated through the execution of the European Institute of Computer Antivirus Research (EICAR) test   file. The EICAR file is a harmless test string recognized by antivirus and security monitoring solutions as a malware indicator.  
+ Next, the attacker tries to execute malware on the target syatem. This scenario was simulated through the execution of the European Institute of Computer Antivirus Research (EICAR) test  file. The EICAR file is a harmless test string recognized by antivirus and security monitoring solutions as a malware indicator.  
  Command/Test string:   
  Set-Content -Path C:\Users\admin\Desktop\eicar.com -Value 'X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*'  
 
 
-7- Security Log Clearing:  
+ 7- Security Log Clearing:  
  System security logs were cleared to simulate anti-forensic behavior and assess log integrity monitoring.  
 
  Description:  
